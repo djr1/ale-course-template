@@ -1,0 +1,40 @@
+lecture_id: getting_started
+title: Welcome to Your New Course
+assessment_topics:
+  - topic: Customizing and extending an ALE course
+    truths:
+      - Add the module directory ID to the modules array in course.json so ALE can discover it.
+      - The reading's numeric order controls topic display order.
+    misconceptions:
+      - Creating a module directory automatically registers it with ALE.
+      - Adding the module name to the README registers it with ALE.
+      - Changing a reading's order automatically registers its module with ALE.
+    true_false_variants:
+      - source_kind: truth
+        trusted_statement: The reading's numeric order controls topic display order.
+        student_statement: ALE uses the reading's numeric order to determine topic display order.
+        expected_answer: true
+    multiple_choice_variants:
+      - stem: After creating a module directory, how do you register the module with ALE?
+        trusted_truth: Add the module directory ID to the modules array in course.json so ALE can discover it.
+        correct_answer: Add its directory ID to the modules array in course.json.
+        distractors:
+          - source_misconception: Creating a module directory automatically registers it with ALE.
+            student_text: Creating the directory is enough to register it.
+          - source_misconception: Adding the module name to the README registers it with ALE.
+            student_text: List the module name in README.md.
+          - source_misconception: Changing a reading's order automatically registers its module with ALE.
+            student_text: Change the reading's order value to the next available number.
+    assessment_angles:
+      - Distinguish module registration from topic display order.
+short_answer:
+  - question: When you change the subject matter of an existing reading, which two parts of its linked assessment should you update, and why?
+    model_answer: Revise the topics and the questions with their reference answers so that the assessment tests material taught in the revised reading. Keep the reading's assessment topic names aligned with the names in the bank.
+    topics:
+      - Customizing and extending an ALE course
+applied_problem:
+  - question: The current reading has order 10. Design a second module called First Topic that follows it and includes an assessment. Give the directory and file paths, the manifest entry, the new order, and the reference that connects the reading to its assessment.
+    model_answer: Create modules/first_topic/reading.md and modules/first_topic/assessments/first_topic.yaml. Add first_topic after getting_started in the modules array in course.json. Set the new reading's ID to first_topic and its order to 20. Add an assessment requirement with ref assessments/first_topic.yaml and set the bank's lecture_id to first_topic.
+    topics:
+      - Customizing and extending an ALE course
+    response_format: text

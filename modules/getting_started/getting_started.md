@@ -29,15 +29,14 @@ material taught in the updated reading.
 ## Develop an additional module
 
 Create a new directory under `modules/` using a simple, unique ID such as
-`first_topic`. Give the module its own Markdown reading with YAML front matter
-and, if needed, an assessment under its `assessments/` subdirectory. Use the
-reading ID as the assessment's `lecture_id`, and link the YAML from the
-reading's `requirements`.
+`first_topic`. Put a Markdown reading named `first_topic.md` inside it with YAML
+front matter and, if needed, a matching assessment under its `assessments/`
+subdirectory. Use the reading ID as the assessment's `lecture_id`, and link the YAML
+from the reading's `requirements`.
 
-Add the new directory ID to the `modules` array in `course.json` so ALE can
-discover it. The manifest lists modules in course order. The reading's numeric
-`order` controls topic display order, so use values such as 10, 20, and 30 to
-leave room for future readings.
+Ask your ALE administrator to include the new module in the shared course
+configuration. Use a numeric `order` such as 10, 20, or 30 to set the
+reading's position in ALE and leave room for future readings.
 
 After committing your changes to your private repository, open Course Manager
 and choose **Update course**. Use **Preview course** to review the validated

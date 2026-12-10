@@ -1,61 +1,72 @@
-# My Course · ALE starter
+# ALE course starter
 
-This starter contains one **Getting Started** module, one editable Markdown
-reading, and one assessment with true/false, multiple-choice, short-answer, and
-applied-problem questions. Copy these files to the
-root of your own private GitHub repository.
+This template contains a **Getting Started** lecture and a matching assessment
+bank. Use it to create a private GitHub repository through Course Manager's
+**Set up a new repository** workflow.
 
 ```text
-course.json
 README.md
 modules/
   getting_started/
-    reading.md
+    getting_started.md
     assessments/
       getting_started.yaml
 ```
 
-## Customize course information
+## Edit lectures and assessments
 
-In `course.json`, change `title` and `subject` to describe your course. The
-`id` is ALE's course identifier. Use a short, lowercase ID with underscores
-and keep it stable after registration. If you load multiple courses into one
-ALE catalog, give each manifest a distinct ID. Course Manager assigns its own
-unique internal ID. Keep `published` set to `false` for starter content.
+Each module has its own directory under `modules/`. Put one Markdown lecture
+in that directory and use the directory name as the lecture's filename stem.
+For example, use `modules/first_topic/first_topic.md` for a module named
+`first_topic`.
 
-## Edit the reading and assessment
+Edit the lecture's YAML front matter between the two `---` lines and write the
+student-facing text below it. Give each lecture a unique, stable `id`, a
+`title`, and a numeric `order`. ALE uses `order` to display topics. Values such
+as 10, 20, and 30 leave room to insert another topic later.
 
-Open `modules/getting_started/reading.md`. Its first section, enclosed by
-`---`, is YAML front matter. Edit `title`, `assessment_topics`, and the Markdown
-body to describe your material. Keep the reading `id` aligned with
-`lecture_id` in its YAML assessment. Assessment references in `requirements`
-are relative to the module directory.
+For an assessed lecture, place a matching YAML file in the module's
+`assessments/` directory. Set the bank's `lecture_id` to the lecture's `id`,
+match the lecture's `assessment_topics` to the topic names in the bank, and
+link the bank with an `assessment` requirement in the front matter. The
+`ref` is relative to the module directory, such as
+`assessments/first_topic.yaml`.
 
-Update the assessment YAML to reflect the reading. True/false variants cite an
+Revise the bank whenever the lecture changes. True/false variants cite an
 exact trusted statement and supply a Boolean answer. Multiple-choice variants
-cite an exact trusted truth, supply the correct answer, and link each
-distractor to a listed misconception. Short-answer and applied-problem entries
-include a model answer and refer to a bank topic. The applied problem uses a
-text response. Keep names in the reading's `assessment_topics` aligned with
-the assessment's topic names. Change the desired question counts in
-`course.json` under `assessment_format` when you expand the assessment.
-
-## Create and order modules
-
-1. Create a directory such as `modules/first_topic/` with one Markdown reading.
-   Use a unique reading ID and set its numeric `order` in the front matter.
-2. If the module has an assessment, place its YAML in the module's
-   `assessments/` directory. Set `lecture_id` to the reading ID and add a matching
-   `assessment` requirement and relative path in the reading.
-3. Add the new directory ID to the `modules` array in `course.json`. The
-   manifest controls module sequence. ALE sorts topics by numeric reading
-   `order`, so use spaced values such as 10, 20, and 30.
+cite an exact trusted truth and link each distractor to a listed misconception.
+Short-answer and applied-problem entries include a model answer and refer to a
+topic in the bank. The starter applied problem uses a text response.
 
 ## Register, update, and preview
 
-In GitHub, install the Course Manager App for **Only select repositories** and
-select your private repository. In Course Manager, choose **Register course**,
-refresh the repository list after authorizing access, and select your
-repository. Commit later edits to the default branch and choose **Update
-course**. If validation succeeds, **Preview course** shows the new reading.
-Failed updates retain the last valid snapshot.
+1. In Course Manager, enter your course name, subject, and optional course
+   number, then choose **Set up a new repository** and create a private
+   repository from the template.
+2. In the Course Manager GitHub App installation, choose **Only select
+   repositories** and grant access to the new repository. Return to Course
+   Manager, refresh the repository list, select your repository, and finish
+   registration.
+3. Commit material changes to your repository's default branch. In Course
+   Manager, choose **Update course** to fetch and validate those changes with
+   ALE, then choose **Preview course** to review the result. If validation
+   fails, the previous validated version stays available.
+
+## Course configuration and publication
+
+Course Manager creates and maintains `course.json` in shared ALE storage
+alongside the validated course files. That configuration holds the course ID,
+metadata, module list, assessment question counts, and publication setting.
+Updating from GitHub preserves the shared configuration.
+
+New courses start private and include the `getting_started` module. The
+default assessment uses one true/false, one multiple-choice, and one
+short-answer question. The bank also includes an applied problem for courses
+configured to use that question type.
+
+Coordinate with your ALE administrator to add or reorder modules in the
+shared configuration, change assessment counts, or publish the course.
+Course Manager currently supports registration, updates, and private previews,
+with no faculty controls for those configuration changes or publication.
+ALE uses the shared publication setting to determine which courses students
+can access.

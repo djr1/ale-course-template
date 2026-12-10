@@ -3,7 +3,7 @@ title: Welcome to Your New Course
 assessment_topics:
   - topic: Customizing and extending an ALE course
     truths:
-      - Add the module directory ID to the modules array in course.json so ALE can discover it.
+      - Ask your ALE administrator to include the new module in the shared course configuration.
       - The reading's numeric order controls topic display order.
     misconceptions:
       - Creating a module directory automatically registers it with ALE.
@@ -16,8 +16,8 @@ assessment_topics:
         expected_answer: true
     multiple_choice_variants:
       - stem: After creating a module directory, how do you register the module with ALE?
-        trusted_truth: Add the module directory ID to the modules array in course.json so ALE can discover it.
-        correct_answer: Add its directory ID to the modules array in course.json.
+        trusted_truth: Ask your ALE administrator to include the new module in the shared course configuration.
+        correct_answer: Ask your ALE administrator to include the module in the shared course configuration.
         distractors:
           - source_misconception: Creating a module directory automatically registers it with ALE.
             student_text: Creating the directory is enough to register it.
@@ -33,8 +33,8 @@ short_answer:
     topics:
       - Customizing and extending an ALE course
 applied_problem:
-  - question: The current reading has order 10. Design a second module called First Topic that follows it and includes an assessment. Give the directory and file paths, the manifest entry, the new order, and the reference that connects the reading to its assessment.
-    model_answer: Create modules/first_topic/reading.md and modules/first_topic/assessments/first_topic.yaml. Add first_topic after getting_started in the modules array in course.json. Set the new reading's ID to first_topic and its order to 20. Add an assessment requirement with ref assessments/first_topic.yaml and set the bank's lecture_id to first_topic.
+  - question: The current reading has order 10. Design a second module called First Topic that follows it and includes an assessment. Give the directory and file paths, the shared configuration change, the new order, and the reference that connects the reading to its assessment.
+    model_answer: Create modules/first_topic/first_topic.md and modules/first_topic/assessments/first_topic.yaml. Ask your ALE administrator to include first_topic after getting_started in the shared module list. Set the new reading's ID to first_topic and its order to 20. Add an assessment requirement with ref assessments/first_topic.yaml and set the bank's lecture_id to first_topic.
     topics:
       - Customizing and extending an ALE course
     response_format: text
